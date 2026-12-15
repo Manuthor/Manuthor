@@ -1,0 +1,45 @@
+name: profile
+on:
+  schedule: [{ cron: "17 4 * * 1" }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ["scripts/**", ".github/workflows/profile.yml"] }
+permissions: { contents: write }
+concurrency: { group: profile, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    env:
+      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Badges
+        env: { GH_TOKEN: "${{ secrets.METRICS_TOKEN || github.token }}" }
+        run: scripts/badges.sh assets/badges
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Manuthor
+          outputs: |
+            assets/snake.svg
+            assets/snake-dark.svg?palette=github-dark
+      - name: Activity calendar
+        if: env.METRICS_TOKEN != ''
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Manuthor
+          filename: metrics.svg
+          output_action: none
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          config_timezone: Europe/Paris
+      - name: Collect metrics render
+        if: env.METRICS_TOKEN != ''
+        run: sudo cp /metrics_renders/metrics.svg assets/metrics.svg && sudo chown "$USER" assets/metrics.svg
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || { git commit -m "chore: refresh profile assets"; git push; }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 180" role="img" aria-labelledby="t">
+<title id="t">Manuthor: Rust, applied cryptography, key management, Paris</title>
+<style>
+  .t{fill:#1f2328}.m{fill:#656d76}.a{fill:#0969da}
+  .l{stroke:#d0d7de;fill:none}.ac{stroke:#0969da;fill:none}
+  .sans{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  @media (prefers-color-scheme: dark){
+    .t{fill:#e6edf3}.m{fill:#8d96a0}.a{fill:#58a6ff}
+    .l{stroke:#30363d}.ac{stroke:#58a6ff}
+  }
+</style>
+<text class="t sans" x="40" y="88" font-size="36" font-weight="700">Manuthor</text>
+<text class="m sans" x="40" y="118" font-size="16">Rust · applied cryptography · key management · Paris</text>
+<g class="a mono" font-size="13" opacity=".35">
+  <text x="560" y="50">42 00 78 01 00 00 01 20</text><text x="765" y="50">42 00 77 01 00 00 00 38</text>
+  <text x="560" y="74">42 00 69 01 00 00 00 20</text><text x="765" y="74">42 00 6A 02 00 00 00 04</text>
+  <text x="560" y="98">00 00 00 02 00 00 00 00</text><text x="765" y="98">42 00 6B 02 00 00 00 04</text>
+  <text x="560" y="122">00 00 00 01 00 00 00 00</text><text x="765" y="122">42 00 0D 02 00 00 00 04</text>
+</g>
+<line class="l" x1="0" y1="170" x2="1000" y2="170" stroke-width="1"/>
+</svg>
