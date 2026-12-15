@@ -19,9 +19,10 @@ num "$reviews" reviews
 
 repos=0
 while read -r r; do
-  n=$(gh api "repos/Cosmian/$r/commits?author=Manuthor&per_page=1" --jq length 2>/dev/null) || n=0 # empty repos answer 409
+  n=$(gh api "repos/Cosmian/$r/commits?author=Manuthor&per_page=1" --jq length) || { echo "commits query failed for $r" >&2; exit 1; }
+  num "$n" "repo $r"
   if [ "$n" -gt 0 ]; then repos=$((repos + 1)); fi
-done < <(gh repo list Cosmian --source --limit 500 --json name -q '.[].name')
+done < <(gh repo list Cosmian --source --limit 500 --json name,isEmpty -q '.[]|select(.isEmpty|not).name')
 [ "$repos" -gt 0 ] || { echo "repos count is 0" >&2; exit 1; }
 
 badge kms-commits "Cosmian/kms commits" "$commits"

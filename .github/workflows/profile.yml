@@ -12,8 +12,10 @@ jobs:
       METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      # Public-only counts would overwrite the committed all-repos numbers, so badges need the PAT.
       - name: Badges
-        env: { GH_TOKEN: "${{ secrets.METRICS_TOKEN || github.token }}" }
+        if: env.METRICS_TOKEN != ''
+        env: { GH_TOKEN: "${{ secrets.METRICS_TOKEN }}" }
         run: scripts/badges.sh assets/badges
       - name: Contribution snake
         uses: Platane/snk/svg-only@v3
