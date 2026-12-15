@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="Manuthor: Rust, applied cryptography, key management"></p>
 
-<p align="center">Building the <a href="https://github.com/Cosmian/kms">Eviden KMS</a> (formerly Cosmian KMS).</p>
+<p align="center">Building the <a href="https://github.com/Cosmian/kms">Eviden KMS</a> (formerly Cosmian KMS).<br><a href="mailto:emmanuel@cosmian.com">emmanuel@cosmian.com</a></p>
 
 <p align="center">
   <a href="https://github.com/Cosmian/kms/graphs/contributors"><img src="https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fraw.githubusercontent.com%2FManuthor%2FManuthor%2Fmain%2Fassets%2Fbadges%2Fkms-commits.json" alt="Cosmian/kms commits"></a>
